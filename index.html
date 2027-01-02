@@ -3,8 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AURA FOOT</title>
+<title>AURA FOOT — кроссовки с заказом в WhatsApp</title>
+<meta name="description" content="Кроссовки Nike, Adidas, Jordan, New Balance, HOKA, Salomon и других брендов. Выберите пару, подберите размер по длине стопы и закажите в WhatsApp.">
+<meta name="theme-color" content="#0b1729">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURA FOOT">
+<meta property="og:title" content="AURA FOOT — кроссовки">
+<meta property="og:description" content="Выберите пару, подберите размер и закажите в WhatsApp.">
+<meta property="og:url" content="https://karabaevelmar551-sys.github.io/aura-foot/">
+<meta property="og:image" content="https://karabaevelmar551-sys.github.io/aura-foot/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" as="image" href="img/sneakers/hero-nike.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -799,6 +814,121 @@ h1,h2,h3,.logo,.a-new-head h2,.a-city h2,.hero3d h2,.a-cat-head h2,.a-join h3{fo
 .a-city:hover .a-city-shoe{transform:rotate(-10deg) scale(1.04)}
 @media (max-width:980px){.a-city-in{grid-template-columns:1fr!important}.a-city-shoe{opacity:1!important;width:min(80vw,420px)!important;justify-self:center}}
 @media (max-width:1320px){.a-ib span{display:none}.a-icons{gap:10px}.a-nav{gap:18px}}
+
+/* ===== Улучшения: телефон, окна, каталог ===== */
+html.locked{overflow:hidden}
+#catalog{scroll-margin-top:152px}
+.a-mob{display:none}
+.overlay{z-index:55}.drawer{z-index:56}
+[tabindex="-1"]:focus{outline:none!important}
+/* крестик всегда справа сверху и не уезжает при прокрутке */
+.mbox>.mclose{display:block;position:sticky;top:12px;margin:12px 12px -48px auto;z-index:6}
+.dhead .mclose,.f-head .mclose{position:relative;top:auto;right:auto}
+.f-head,.f-show{display:none}
+.f-head+h3{margin-top:0}
+.drawer:not(.open){box-shadow:none}
+.a-head:not(.scrolled)~.wa-float{opacity:0;pointer-events:none}
+/* карточки */
+.card .name{text-align:left;display:block;width:100%}
+.card .name:hover{color:var(--a-blue)}
+.add{display:block;text-align:center;text-decoration:none;color:#fff!important}
+.add.ask{background:transparent!important;color:var(--a-navy)!important;box-shadow:inset 0 0 0 1px var(--a-navy)}
+.add.ask::before{display:none}
+.card .prices{margin-top:auto}
+.stock.low{color:#9a5b00}
+.grid .name{flex:0 1 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips:not(:empty){margin-bottom:16px}
+.chips button{padding:9px 14px;border-radius:2px;background:var(--a-navy);color:#fff;font-size:13px;font-weight:600}
+.chips button i{font-style:normal;opacity:.7;margin-left:4px}
+.chips .all{background:transparent;color:var(--a-navy);text-decoration:underline;text-underline-offset:3px}
+.more{text-align:center;padding:32px 0 0}.more[hidden]{display:none}
+.more p{color:var(--muted);font-size:14px;margin-bottom:12px}
+.empty a{color:var(--a-blue)}
+/* окно товара */
+a.primary{display:block;text-align:center;text-decoration:none}
+.pview .info h2{font-size:clamp(20px,2.4vw,28px);line-height:1.15;overflow-wrap:anywhere}
+.pbuy{display:grid;gap:8px;margin-top:6px}
+.pbuy .primary{margin:0}
+.pwa{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border-radius:2px;background:#14713f;color:#fff;font-weight:700;font-size:14px;position:relative;overflow:hidden;transition:background-color .2s}
+.pwa:hover{background:#0f5c33}.pwa svg{width:20px;height:20px}
+.p2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.p2 .reset{margin:0}
+.pnote{color:var(--muted);font-size:13px}
+#pSizes button{min-width:48px;padding:10px;font-size:14px}
+.gallery .main{min-height:400px}
+/* WhatsApp в углу экрана */
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:45;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#14713f;color:#fff;box-shadow:0 12px 28px -8px rgba(11,23,41,.5);transition:background-color .2s,opacity .25s}
+.wa-float:hover{background:#0f5c33}.wa-float svg{width:26px;height:26px}
+
+@media (max-width:980px){
+  /* нижняя панель: каталог, поиск, избранное, корзина, WhatsApp */
+  .a-head{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--a-bg)}
+  .a-row{grid-template-columns:1fr;padding:12px 4vw 8px;gap:6px}
+  .a-logo{justify-self:center}
+  .a-nav{grid-row:2;justify-content:space-between;gap:12px}
+  .a-mob{display:flex}
+  .a-icons{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#fff;border-top:1px solid var(--a-line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .a-icons .a-ib{flex-direction:column;justify-content:center;gap:3px;padding:7px 0;min-height:50px;letter-spacing:0;text-transform:none;font-size:11px}
+  .a-icons .a-ib span:not(.a-rip){display:block}
+  .a-icons .a-ib .badge{left:calc(50% + 4px)!important;top:2px!important}
+  .wa-float{display:none}
+  .a-foot{padding-bottom:64px}
+  .toast{bottom:84px;width:max-content;max-width:90vw;text-align:center}
+  .toast:not(.show){visibility:hidden}
+  #catalog{scroll-margin-top:164px}
+}
+@media (max-width:900px){
+  /* фильтры выезжают снизу */
+  aside#filters.show{display:block;position:fixed;left:0;right:0;top:auto;bottom:0;z-index:56;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0!important;padding:0 20px;animation:mo-sheet .3s var(--ease-out)}
+  .f-head{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--surface);padding:16px 0 10px;z-index:3;font-size:18px}
+  aside#filters .f-head+h3{margin-top:4px}
+  .f-show{display:block;position:sticky;bottom:0;margin:10px 0 0;z-index:3;box-shadow:0 0 0 12px var(--surface)!important;margin-bottom:12px}
+  aside .sizes button{min-width:46px;padding:10px}
+  aside .chk{padding:8px 0}
+  .filters-btn{font-weight:600;padding:10px 16px}
+}
+@keyframes mo-sheet{from{transform:translateY(60%)}}
+@media (max-width:600px){
+  input,select,textarea{font-size:16px!important}
+  .a-top{font-size:10px;letter-spacing:.06em;white-space:nowrap;padding:9px 4vw}
+  .a-nav a{font-size:11px;letter-spacing:.06em}
+  /* надпись AURA видна над кроссовком */
+  .a-hero{padding-bottom:26px}
+  .a-stage{min-height:0;display:block;margin:22px 0 10px}
+  .a-word{font-size:20.6vw!important;justify-content:center;margin:0 -5vw}
+  .a-ph{position:relative;inset:auto;--w:78vw!important;margin:-8vw auto 0}
+  .a-shadow{top:auto;bottom:0}
+  /* категории в один ряд, новинки листаются вбок: каталог стал ближе */
+  .a-strip-in{grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 4vw}
+  .a-catc{flex-direction:column;gap:10px;text-align:center;padding:0 0 6px}
+  .a-ci{width:100%;height:84px}
+  .a-catc b{font-size:11px;letter-spacing:0;margin:0}
+  .a-catc small,.a-catc u{display:none}
+  .a-new{padding:36px 0 20px}.a-new-head{gap:14px;margin-bottom:20px}.a-new-head .a-btn{justify-self:start}
+  .a-new-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 18px;scrollbar-width:none}
+  .a-pc{flex:0 0 78%;scroll-snap-align:center}
+  .a-city{margin-top:16px}.a-city-in{padding:44px 6vw!important;min-height:0}
+  .a-city h2{margin-bottom:20px}.a-city-shoe{width:62vw!important}.a-feats{gap:18px}
+  .hero3d{padding:44px 5vw!important}.ring-wrap{height:290px}
+  .a-perks-in{grid-template-columns:1fr 1fr;gap:18px 12px;padding:26px 5vw}
+  .a-perks-in>div{gap:10px;align-items:flex-start}.a-perks svg{width:26px;height:26px}
+  .a-perks p{font-size:12px}.a-perks p b{font-size:11px;letter-spacing:.03em}
+  .a-cat-head{margin:36px 0 12px}.a-cat-head nav.cats{margin:0 -16px;padding:4px 16px;max-width:100vw}
+  .toolbar h2{font-size:19px}.toolbar{gap:10px}
+  .add{letter-spacing:.02em;font-size:11px!important}
+  .fav{width:40px;height:40px}
+  /* товар открывается на весь экран, кнопки покупки всегда под рукой */
+  #prodModal,#orderModal,#sizeModal{padding:0;place-items:end center}
+  #prodModal .mbox{height:100%;height:100dvh;max-height:none;border-radius:0}
+  #orderModal .mbox,#sizeModal .mbox{max-height:92vh;border-radius:18px 18px 0 0}
+  .gallery{padding:0}.gallery .main{min-height:0;aspect-ratio:9/7;border-radius:0}
+  .pview .info{padding:18px 16px 12px}
+  .pbuy{position:sticky;bottom:0;z-index:5;background:var(--surface);margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .ptabs{margin:0 16px;overflow-x:auto}.ptabs button{padding:10px 8px;letter-spacing:0;text-transform:none;font-size:13px}
+  .ptab{padding:16px}.similar{padding:0 16px 24px}
+  .similar .grid{grid-template-columns:1fr 1fr}
+  .drawer{border-radius:0}
+}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -810,9 +940,11 @@ h1,h2,h3,.logo,.a-new-head h2,.a-city h2,.hero3d h2,.a-cat-head h2,.a-join h3{fo
     <nav class="a-nav"><a href="#catalog" data-who="Мужчинам">Мужчинам</a><a href="#catalog" data-who="Женщинам">Женщинам</a><a href="#catalog" data-who="Детям">Детям</a><a href="#catalog" data-shownew>Новинки</a></nav>
     <a class="a-logo" href="#" id="aLogo">AURA FOOT</a>
     <div class="a-icons">
+      <a class="a-ib a-mob" href="#catalog" data-all><svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z"/></svg><span>Каталог</span></a>
       <button class="a-ib" id="searchBtn" aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Поиск</span></button>
       <button class="a-ib" id="favBtn" aria-label="Избранное"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Избранное</span><b class="badge" id="favCount" hidden>0</b></button>
       <button class="a-ib" id="cartBtn" aria-label="Корзина"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Корзина</span><b class="badge" id="cartCount" hidden>0</b></button>
+      <a class="a-ib a-mob" href="https://wa.me/996779086589" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3L4 20z"/><path d="M9 10h6M9 13h4"/></svg><span>WhatsApp</span></a>
     </div>
   </div>
   <div class="a-search" id="aSearch"><input id="q" placeholder="Найти Dunk, Samba, New Balance 530…" aria-label="Поиск по каталогу"></div>
@@ -823,7 +955,7 @@ h1,h2,h3,.logo,.a-new-head h2,.a-city h2,.hero3d h2,.a-cat-head h2,.a-join h3{fo
   <p class="a-kicker">ОБУВЬ,<br>КОТОРАЯ ИДЁТ<br>ВМЕСТЕ С ТОБОЙ.</p>
   <div class="a-stage">
     <h1 class="a-word" id="aWord" aria-label="AURA FOOT"><span>A</span><span>U</span><span>R</span><span>A</span></h1>
-    <div class="a-ph" id="aHeroPh"><img src="img/sneakers/hero-nike.png" alt="Кроссовки Nike, чёрные"></div><div class="a-shadow"></div>
+    <div class="a-ph" id="aHeroPh"><img src="img/sneakers/hero-nike.webp" alt="Кроссовки Nike, чёрные"></div><div class="a-shadow"></div>
   </div>
   <div class="a-hb">
     <div class="a-btns"><button class="a-btn blue" data-all>Смотреть каталог</button><button class="a-tlink" data-shownew>Новинки</button></div>
@@ -842,7 +974,7 @@ h1,h2,h3,.logo,.a-new-head h2,.a-city h2,.hero3d h2,.a-cat-head h2,.a-join h3{fo
     <div class="a-new-head"><h2>НОВАЯ КОЛЛЕКЦИЯ<br>ДЛЯ ТВОЕГО РИТМА</h2><p>Nike, Adidas, Jordan, New Balance, HOKA, Salomon и ещё 14 брендов. Выбирайте пару и пишите нам в WhatsApp.</p><button class="a-btn dark" data-all>Все модели <i>↗</i></button></div>
     <div class="a-new-grid" id="newGrid"></div>
   </section>
-  <section class="a-city a-full a-rev"><div class="a-city-in"><img class="a-city-shoe" src="img/sneakers/city-nike.png" alt="" aria-hidden="true">
+  <section class="a-city a-full a-rev"><div class="a-city-in"><img class="a-city-shoe" loading="lazy" src="img/sneakers/city-nike.webp" alt="" aria-hidden="true">
     <div><h2>ОТКРЫВАЙ<br>ГОРОД<br>В СВОЁМ РИТМЕ</h2><button class="a-btn light" data-sizehelp>Подобрать размер <i>↗</i></button></div>
     <ul class="a-feats">
       <li><span class="a-fi"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3L4 20z"/><path d="M9 10h6M9 13h4"/></svg></span><div><b>ЗАКАЗ В WHATSAPP</b><small>Без регистрации: выбрали пару и написали нам.</small></div></li>
@@ -850,7 +982,7 @@ h1,h2,h3,.logo,.a-new-head h2,.a-city h2,.hero3d h2,.a-cat-head h2,.a-join h3{fo
       <li><span class="a-fi"><svg viewBox="0 0 24 24"><circle cx="8" cy="6" r="2.5"/><circle cx="16" cy="6" r="2.5"/><path d="M4 21v-6a4 4 0 0 1 8 0v6M12 21v-6a4 4 0 0 1 8 0v6"/></svg></span><div><b>20 БРЕНДОВ</b><small>Nike, Adidas, Jordan, New Balance, HOKA, Salomon и другие.</small></div></li>
     </ul>
   </div></section>
-  <div class="modal" id="sizeModal"><div class="mbox" id="sizeBox"></div></div>
+  <div class="modal" id="sizeModal" role="dialog" aria-modal="true"><div class="mbox" id="sizeBox"></div></div>
 
   <section class="hero3d a-full a-rev">
     <div class="h3-text">
@@ -875,30 +1007,34 @@ h1,h2,h3,.logo,.a-new-head h2,.a-city h2,.hero3d h2,.a-cat-head h2,.a-join h3{fo
 
   <section class="catalog" id="catalog">
     <aside id="filters">
+      <div class="f-head"><b>Фильтры</b><button class="mclose" data-close aria-label="Закрыть фильтры">×</button></div>
       <h3>Для кого</h3>
       <div id="fGender"></div>
       <h3>Размер</h3>
       <div class="sizes" id="fSizes"></div>
       <h3>Цена, ₽</h3>
-      <div class="price-row"><input id="pMin" type="number" placeholder="от"><input id="pMax" type="number" placeholder="до"></div>
+      <div class="price-row"><input id="pMin" type="number" inputmode="numeric" aria-label="Цена от" placeholder="от"><input id="pMax" type="number" inputmode="numeric" aria-label="Цена до" placeholder="до"></div>
       <h3>Прочее</h3>
       <label class="chk"><input type="checkbox" id="fNew"> Новинки</label>
       <button class="reset" id="reset">Сбросить фильтры</button>
+      <button class="primary f-show" id="fShow" data-close>Показать</button>
     </aside>
     <div>
       <div class="toolbar">
         <h2 id="title">Все товары</h2>
         <div style="display:flex;gap:8px">
           <button class="filters-btn" id="toggleFilters">Фильтры</button>
-          <select id="sort">
+          <select id="sort" aria-label="Сортировка">
             <option value="pop">По популярности</option>
             <option value="asc">Сначала дешевле</option>
             <option value="desc">Сначала дороже</option>
-            <option value="rate">По рейтингу</option>
+            <option value="new">Сначала новинки</option>
           </select>
         </div>
       </div>
+      <div class="chips" id="chips"></div>
       <div class="grid" id="grid"></div>
+      <div class="more" id="more" hidden><p id="moreTxt"></p><button class="a-btn dark" id="moreBtn">Показать ещё</button></div>
     </div>
   </section>
 </main>
@@ -917,27 +1053,28 @@ h1,h2,h3,.logo,.a-new-head h2,.a-city h2,.hero3d h2,.a-cat-head h2,.a-join h3{fo
   <div class="a-giant" aria-hidden="true">AURA FOOT</div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/996779086589" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3L4 20z"/><path d="M9 10h6M9 13h4"/></svg></a>
 <div class="overlay" id="overlay"></div>
 
 <div class="drawer" id="cartDrawer">
-  <div class="dhead"><h3>Корзина</h3><button class="mclose" data-close>×</button></div>
+  <div class="dhead"><h3>Корзина</h3><button class="mclose" data-close aria-label="Закрыть">×</button></div>
   <div class="dbody" id="cartBody"></div>
   <div class="dfoot">
     <div class="sumrow"><span>Товары</span><span id="sSub">0 ₽</span></div>
-    <div class="sumrow"><span>Доставка</span><span id="sShip">0 ₽</span></div>
+    <div class="sumrow"><span>Доставка</span><span id="sShip"></span></div>
     <div class="sumrow total"><span>Итого</span><span id="sTotal">0 ₽</span></div>
     <button class="primary" id="checkout">Оформить заказ</button>
   </div>
 </div>
 
 <div class="drawer" id="favDrawer">
-  <div class="dhead"><h3>Избранное</h3><button class="mclose" data-close>×</button></div>
+  <div class="dhead"><h3>Избранное</h3><button class="mclose" data-close aria-label="Закрыть">×</button></div>
   <div class="dbody" id="favBody"></div>
 </div>
 
-<div class="modal" id="prodModal"><div class="mbox" id="prodBox"></div></div>
-<div class="modal" id="orderModal"><div class="mbox" id="orderBox"></div></div>
-<div class="toast" id="toast"></div>
+<div class="modal" id="prodModal" role="dialog" aria-modal="true"><div class="mbox" id="prodBox"></div></div>
+<div class="modal" id="orderModal" role="dialog" aria-modal="true"><div class="mbox" id="orderBox"></div></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 const CATS = ["Nike","Adidas","Jordan","New Balance","Puma","Skechers","ASICS","Converse","Vans","On","HOKA","Salomon","ANTA","Li-Ning","Reebok","Under Armour","FILA","Brooks","Saucony","Mizuno"];
@@ -1046,6 +1183,7 @@ const P = [
  ["Mizuno MXR","Mizuno",11990,"Mizuno","Женщинам","👟",0],
 ].map((p,i)=>({id:i+1,name:p[0],brand:p[1],price:p[2],old:null,cat:p[3],who:p[4],emoji:p[5],isNew:!!p[6],
   bg:"#f4f4f2",sizes:SIZES[p[4]],pop:100-i*2+(i%5)*7,stock:(i*7)%15}));
+// Новые товары добавляйте в конец списка: по номеру товара открываются ссылки, которые вы отправили клиентам.
 // Черновые фото: вырезаны из таблицы моделей, которую прислал владелец. Перед запуском замените своими снимками.
 P.forEach(p=>p.img=`img/sneakers/k${p.id}.jpg`);
 const media=p=>`<span class="emo">${p.emoji}</span>${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.remove()">`:""}`;
@@ -1054,14 +1192,16 @@ const ALL_SIZES=["28","29","30","31","32","33","34","35","36","37","38","39","40
 const st={cat:null,who:new Set(),sizes:new Set(),q:"",min:"",max:"",isNew:false,sort:"pop"};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let cart=load("af_cart",[]), favs=new Set(load("af_favs",[]));
+// товары, которых больше нет в каталоге, из сохранённой корзины и избранного убираем
+const exists=id=>P.some(p=>p.id===id);
+let cart=load("af_cart",[]).filter(c=>exists(c.id)), favs=new Set(load("af_favs",[]).filter(exists));
 const savedStock=load("af_stock",null); if(savedStock) P.forEach(p=>{if(savedStock[p.id]!=null)p.stock=savedStock[p.id]});
 const saveStock=()=>save("af_stock",Object.fromEntries(P.map(p=>[p.id,p.stock])));
 const inCart=id=>cart.filter(c=>c.id===id).reduce((s,c)=>s+c.qty,0);
 const left=p=>p.stock-inCart(p.id);
 function stockLine(p){const n=p.stock;
   if(n===0)return `<div class="stock out">Нет в наличии</div>`;
-  if(n<=3)return `<div class="stock low">Осталось ${n} шт. — успейте купить</div>`;
+  if(n<=3)return `<div class="stock low">Осталось ${n} шт.</div>`;
   return `<div class="stock ok">В наличии: ${n} шт.</div>`}
 const $=id=>document.getElementById(id);
 // ===== Умный поиск =====
@@ -1144,32 +1284,56 @@ $("pMin").oninput=e=>{st.min=e.target.value;render()};
 $("pMax").oninput=e=>{st.max=e.target.value;render()};
 $("fNew").onchange=e=>{st.isNew=e.target.checked;render()};
 $("sort").onchange=e=>{st.sort=e.target.value;render()};
-$("toggleFilters").onclick=()=>$("filters").classList.toggle("show");
+$("toggleFilters").onclick=()=>{closeAll();$("filters").classList.add("show");$("overlay").classList.add("open")};
 $("reset").onclick=()=>{Object.assign(st,{cat:null,q:"",min:"",max:"",isNew:false});st.who.clear();st.sizes.clear();
   document.querySelectorAll("#filters input").forEach(i=>i.type==="checkbox"?i.checked=false:i.value="");
   document.querySelectorAll("#fSizes button").forEach(b=>b.classList.remove("on"));$("q").value="";render()};
 
+const pLink=p=>`${location.origin}${location.pathname}#p${p.id}`;
+const wa=t=>`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(t)}`;
+const askLink=p=>wa(`Здравствуйте! Когда появится ${p.name}? ${pLink(p)}`);
+const PAGE=24;let limit=PAGE,lastKey="";
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
 function card(p){
   return `<div class="card">
     <div class="pic" style="background:${p.bg}" data-open="${p.id}">${media(p)}
       ${p.isNew?`<span class="tag">Новинка</span>`:""}
-      <button class="fav" data-fav="${p.id}">${favs.has(p.id)?"❤️":"♡"}</button></div>
-    <div class="info"><div class="brand">${p.brand}</div><div class="name">${p.name}</div>
-      <div class="rating">${rateLine(p)}</div>
+      <button class="fav" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="В избранное: ${p.name}">${favs.has(p.id)?"❤️":"♡"}</button></div>
+    <div class="info"><div class="brand">${p.brand}</div><button class="name" data-open="${p.id}">${p.name}</button>
+      ${avgRate(p)?`<div class="rating">${rateLine(p)}</div>`:""}
       <div class="prices"><span class="now">${rub(p.price)}</span></div>
       ${stockLine(p)}
-      <button class="add" data-add="${p.id}" ${p.stock?"":"disabled"}>${p.stock?"В корзину":"Нет в наличии"}</button></div></div>`;
+      ${p.stock?`<button class="add" data-add="${p.id}">Выбрать размер</button>`:`<a class="add ask" href="${askLink(p)}" target="_blank" rel="noopener">Узнать о поступлении</a>`}</div></div>`;
 }
 function render(){
   document.querySelectorAll("#cats button").forEach(b=>b.classList.toggle("on",(b.dataset.c||null)===st.cat));
   let list=P.filter(p=>(!st.cat||p.cat===st.cat)&&(!st.who.size||st.who.has(p.who))&&(!st.sizes.size||p.sizes.some(s=>st.sizes.has(s)))
     &&(!st.q||smartMatch(p,st.q))&&(!st.min||p.price>=+st.min)&&(!st.max||p.price<=+st.max)
     &&(!st.isNew||p.isNew));
-  const s={pop:(a,b)=>b.pop-a.pop,asc:(a,b)=>a.price-b.price,desc:(a,b)=>b.price-a.price,disc:(a,b)=>disc(b)-disc(a),rate:(a,b)=>(avgRate(b)||0)-(avgRate(a)||0)}[st.sort];
+  const s={pop:(a,b)=>!a.stock-!b.stock||b.pop-a.pop,asc:(a,b)=>a.price-b.price,desc:(a,b)=>b.price-a.price,new:(a,b)=>b.isNew-a.isNew||b.pop-a.pop}[st.sort];
   list.sort(s);
   $("title").textContent=(st.cat||"Все товары")+` · ${list.length}`;
-  $("grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">Ничего не найдено. Попробуйте другое название или <a href="https://wa.me/996779086589" target="_blank" rel="noopener">спросите нас в WhatsApp</a>, есть ли нужная пара.</div>`;
+  // показываем по 24 пары; при смене фильтра снова с начала
+  const key=JSON.stringify([st.cat,[...st.who],[...st.sizes],st.q,st.min,st.max,st.isNew,st.sort]);
+  if(key!==lastKey){limit=PAGE;lastKey=key}
+  $("more").hidden=list.length<=limit;$("moreTxt").textContent=`Показано ${Math.min(limit,list.length)} из ${list.length}`;
+  $("fShow").textContent=`Показать ${list.length} ${plural(list.length,"пару","пары","пар")}`;
+  renderChips();
+  $("grid").innerHTML=list.length?list.slice(0,limit).map(card).join(""):`<div class="empty">Ничего не найдено. Попробуйте другое название или <a href="https://wa.me/996779086589" target="_blank" rel="noopener">спросите нас в WhatsApp</a>, есть ли нужная пара.</div>`;
 }
+
+// Выбранные фильтры над каталогом: нажатие убирает фильтр
+function renderChips(){
+  const c=[];if(st.cat)c.push(["cat","",st.cat]);st.who.forEach(w=>c.push(["who",w,w]));st.sizes.forEach(x=>c.push(["size",x,"Размер "+x]));
+  if(st.q)c.push(["q","","«"+st.q+"»"]);if(st.min)c.push(["min","","от "+rub(+st.min)]);if(st.max)c.push(["max","","до "+rub(+st.max)]);if(st.isNew)c.push(["new","","Новинки"]);
+  $("chips").innerHTML=c.map(([k,v,t])=>`<button data-chip="${k}" data-v="${v}" aria-label="Убрать фильтр ${esc(t)}">${esc(t)} <i>×</i></button>`).join("")+(c.length>1?`<button class="all" data-chip="all">Сбросить всё</button>`:"")}
+$("chips").onclick=e=>{const b=e.target.closest("[data-chip]");if(!b)return;const k=b.dataset.chip,v=b.dataset.v;
+  if(k==="all")return $("reset").click();
+  if(k==="cat")st.cat=null;if(k==="who"){st.who.delete(v);document.querySelector(`#fGender input[value="${v}"]`).checked=false}
+  if(k==="size"){st.sizes.delete(v);document.querySelector(`#fSizes [data-s="${v}"]`).classList.remove("on")}
+  if(k==="q"){st.q="";$("q").value=""}if(k==="min"){st.min="";$("pMin").value=""}if(k==="max"){st.max="";$("pMax").value=""}
+  if(k==="new"){st.isNew=false;$("fNew").checked=false}render()};
+$("moreBtn").onclick=()=>{const n=limit;limit+=PAGE;render();const c=$("grid").children[n];if(c)c.querySelector(".name").focus({preventScroll:true})};
 
 // Клики по товарам
 document.addEventListener("click",e=>{
@@ -1180,67 +1344,70 @@ document.addEventListener("click",e=>{
 });
 function toggleFav(id){favs.has(id)?favs.delete(id):(favs.add(id),toast("Добавлено в избранное"));save("af_favs",[...favs]);updateBadges();render();renderFav()}
 
-// Отзывы: примеры для демо + отзывы, оставленные в этом браузере
-const RN=["Анна","Игорь","Мария","Дмитрий","Ольга","Сергей","Екатерина","Алексей"];
-const RT=["Отличное качество, сел по размеру идеально.","Цвет как на фото, материал приятный. Рекомендую.","Хорошая вещь за свои деньги, доставили быстро.",
-  "Немного маломерит, берите на размер больше.","Ношу уже месяц — всё отлично, не линяет.","Очень удобно, буду заказывать ещё."];
+// Отзывы покупателей. Покупатель пишет отзыв на сайте, он приходит вам в WhatsApp.
+// Чтобы отзыв увидели все, впишите его сюда: номер товара: [{name:"Имя",stars:5,text:"Текст",date:"30.12.2026"}]
+const REVIEWS={};
 let userReviews=load("af_reviews",{});
-function reviewsOf(p){return userReviews[p.id]||[]}
+function reviewsOf(p){return (userReviews[p.id]||[]).concat(REVIEWS[p.id]||[])}
 const avgRate=p=>{const r=reviewsOf(p);return r.length?(r.reduce((s,x)=>s+x.stars,0)/r.length).toFixed(1):null};
 const rateLine=p=>{const r=reviewsOf(p),a=avgRate(p);return a?`★ ${a} · ${r.length} ${r.length===1?"отзыв":r.length<5?"отзыва":"отзывов"}`:"Пока нет отзывов"};
 const starStr=n=>"★".repeat(n)+"☆".repeat(5-n);
-const MAT=Object.fromEntries(CATS.map(c=>[c,"Верх: кожа, замша и текстиль, подошва: резина и вспененный ЭВА"]));
+let curProd=null;
 
-function openProduct(id){
-  const p=byId(id); let size=p.sizes.length===1?p.sizes[0]:null;
-  const shades=[0,40,-40].map(h=>`filter:hue-rotate(${h}deg)`);
+function openProduct(id,preSize){
+  const p=byId(id); if(!p)return; curProd=id;
+  const want=preSize||(st.sizes.size===1?[...st.sizes][0]:null);let size=p.sizes.includes(want)?want:null;
   const rv=reviewsOf(p);
   const sim=P.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(P.filter(x=>x.who===p.who&&x.cat!==p.cat)).slice(0,4);
   $("prodBox").className="mbox wide";
-  $("prodBox").innerHTML=`<button class="mclose" data-close>×</button><div class="pview">
-    <div class="gallery"><div class="main" id="gMain" style="background:${p.bg}">${media(p)}</div>
-      <div class="thumbs" id="gThumbs">${shades.map((s,i)=>`<button data-g="${i}" class="${i?"":"on"}" style="background:${p.bg};${s}">${media(p)}</button>`).join("")}</div></div>
-    <div class="info"><div class="brand">${p.brand} · ${p.cat}</div><h2>${p.name}</h2><div class="rating">${rateLine(p)} · ${p.who}</div>
+  $("prodBox").innerHTML=`<button class="mclose" data-close aria-label="Закрыть">×</button><div class="pview">
+    <div class="gallery"><div class="main" id="gMain" style="background:${p.bg}">${media(p)}</div></div>
+    <div class="info"><div class="brand">${p.brand}</div><h2>${p.name}</h2><div class="rating">${p.who}${avgRate(p)?" · "+rateLine(p):""}</div>
     ${stockLine(p)}
     <div class="prices"><span class="now" style="font-size:26px">${rub(p.price)}</span></div>
     <b style="margin-top:8px">Выберите размер <button type="button" class="sizehelp" data-sizehelp>Как подобрать?</button></b><div class="sizes" id="pSizes">${p.sizes.map(s=>`<button data-ps="${s}" class="${s===size?"on":""}">${s}</button>`).join("")}</div>
-    <p style="color:var(--muted);font-size:14px">Удобная посадка, качественные материалы. Можно примерить при получении.</p>
-    <button class="primary" id="pAdd" ${p.stock?"":"disabled"}>${p.stock?"Добавить в корзину":"Нет в наличии"}</button>
-    <button class="reset" id="pFav">${favs.has(id)?"❤️ В избранном":"♡ В избранное"}</button></div></div>
+    <div class="pbuy">${p.stock?`<button class="primary" id="pAdd">Добавить в корзину</button>
+      <button class="pwa" id="pWa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3L4 20z"/><path d="M9 10h6M9 13h4"/></svg>Заказать сразу в WhatsApp</button>`:`<a class="primary" href="${askLink(p)}" target="_blank" rel="noopener">Узнать о поступлении</a>`}</div>
+    <div class="p2"><button class="reset" id="pFav">${favs.has(id)?"❤️ В избранном":"♡ В избранное"}</button><button class="reset" id="pShare">Поделиться</button></div>
+    <p class="pnote">Наличие, доставку и оплату подтвердим в WhatsApp.</p></div></div>
     <div class="ptabs" id="pTabs"><button data-t="d" class="on">Описание</button><button data-t="c">Характеристики</button><button data-t="r">Отзывы (${rv.length})</button></div>
-    <div class="ptab" id="t-d">${p.name} от бренда ${p.brand} — пара на каждый день. Мягкая анатомическая стелька, устойчивая подошва и материалы, которые держат форму. Не уверены в размере — воспользуйтесь подбором размера или напишите нам в WhatsApp.</div>
-    <div class="ptab" id="t-c" hidden><div class="chars"><span>Бренд</span><span>${p.brand}</span><span>Категория</span><span>${p.cat}</span><span>Для кого</span><span>${p.who}</span>
-      <span>Состав</span><span>${MAT[p.cat]}</span><span>Размеры</span><span>${p.sizes.join(", ")}</span><span>Артикул</span><span>MO-${String(p.id).padStart(5,"0")}</span><span>На складе</span><span>${p.stock} шт.</span></div></div>
+    <div class="ptab" id="t-d">${p.name}, бренд ${p.brand}. Размеры: ${p.sizes[0]}–${p.sizes[p.sizes.length-1]}. Не уверены в размере? Измерьте стопу и воспользуйтесь подбором размера или напишите нам в WhatsApp: поможем выбрать.</div>
+    <div class="ptab" id="t-c" hidden><div class="chars"><span>Бренд</span><span>${p.brand}</span><span>Для кого</span><span>${p.who}</span><span>Размеры</span><span>${p.sizes.join(", ")}</span><span>Артикул</span><span>MO-${String(p.id).padStart(5,"0")}</span><span>На складе</span><span>${p.stock} шт.</span></div></div>
     <div class="ptab" id="t-r" hidden>
       ${avgRate(p)?`<div style="font-size:22px;font-weight:800">★ ${avgRate(p)} <span style="font-size:14px;color:var(--muted);font-weight:400">из 5</span></div>`:`<p style="color:var(--muted)">Отзывов пока нет — станьте первым.</p>`}
-      <div id="rList">${rv.map(r=>`<div class="review"><b>${r.name}</b> <span class="stars">${starStr(r.stars)}</span> <span style="color:var(--muted);font-size:12px">${r.date}</span><div>${r.text.replace(/</g,"&lt;")}</div></div>`).join("")}</div>
+      <div id="rList">${rv.map(r=>`<div class="review"><b>${esc(r.name)}</b> <span class="stars">${starStr(r.stars)}</span> <span style="color:var(--muted);font-size:12px">${r.date}</span><div>${esc(r.text)}</div></div>`).join("")}</div>
       <form class="rform" id="rForm"><b>Оставить отзыв</b><input required name="n" placeholder="Ваше имя" maxlength="40">
         <select name="s"><option value="5">★★★★★ Отлично</option><option value="4">★★★★☆ Хорошо</option><option value="3">★★★☆☆ Нормально</option><option value="2">★★☆☆☆ Плохо</option><option value="1">★☆☆☆☆ Ужасно</option></select>
-        <textarea required name="t" rows="3" placeholder="Расскажите о товаре" maxlength="600"></textarea><button class="add" type="submit">Отправить отзыв</button></form></div>
+        <textarea required name="t" rows="3" placeholder="Расскажите о товаре" maxlength="600"></textarea><button class="add" type="submit">Отправить отзыв в WhatsApp</button><small style="color:var(--muted)">Отзыв придёт нам в WhatsApp. После проверки добавим его на сайт.</small></form></div>
     <div class="similar"><h3 style="margin-bottom:12px">Похожие товары</h3><div class="grid">${sim.map(card).join("")}</div></div>`;
-  $("gThumbs").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;$("gMain").style.filter=b.style.filter;$("gThumbs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};
   $("pTabs").onclick=e=>{const t=e.target.dataset.t;if(!t)return;["d","c","r"].forEach(k=>$("t-"+k).hidden=k!==t);$("pTabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))};
   $("rForm").onsubmit=e=>{e.preventDefault();const f=e.target,d=new Date();
     (userReviews[id]=userReviews[id]||[]).unshift({name:f.n.value.trim(),stars:+f.s.value,text:f.t.value.trim(),date:`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`});
-    save("af_reviews",userReviews);render();openProduct(id);$("pTabs").querySelector('[data-t="r"]').click();toast("Спасибо за отзыв!")};
+    save("af_reviews",userReviews);const r=userReviews[id][0];
+    window.open(wa(`Отзыв о ${p.name} (${pLink(p)})\nОценка: ${r.stars} из 5\nИмя: ${r.name}\n${r.text}`),"_blank","noopener");
+    render();openProduct(id);$("pTabs").querySelector('[data-t="r"]').click();toast("Спасибо за отзыв!")};
   $("pSizes").onclick=e=>{const s=e.target.dataset.ps;if(!s)return;size=s;$("pSizes").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.ps===s))};
-  $("pAdd").onclick=()=>{if(!size){toast("Выберите размер");return}addToCart(id,size);closeAll()};
+  const need=()=>{if(size)return true;toast("Выберите размер");$("pSizes").scrollIntoView({block:"center",behavior:"smooth"});return false};
+  if($("pAdd"))$("pAdd").onclick=()=>{if(need()){addToCart(id,size);closeAll()}};
+  if($("pWa"))$("pWa").onclick=()=>{if(need())window.open(wa(`Здравствуйте! Хочу заказать ${p.name} (арт. MO-${String(p.id).padStart(5,"0")}), размер ${size}, ${rub(p.price)}.\n${pLink(p)}`),"_blank","noopener")};
+  $("pShare").onclick=async()=>{const d={title:"AURA FOOT",text:`${p.name}, ${rub(p.price)}`,url:pLink(p)};
+    if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share(d)}catch{}return}
+    try{await navigator.clipboard.writeText(d.url);toast("Ссылка на пару скопирована")}catch{prompt("Ссылка на пару:",d.url)}};
   $("pFav").onclick=()=>{toggleFav(id);$("pFav").textContent=favs.has(id)?"❤️ В избранном":"♡ В избранное"};
-  closeAll();$("prodModal").classList.add("open");$("overlay").classList.add("open");
+  closeAll();$("prodBox").scrollTop=0;$("prodModal").setAttribute("aria-label",p.name);$("prodModal").classList.add("open");$("overlay").classList.add("open");
 }
 
 // Корзина
 function addToCart(id,size){if(left(byId(id))<=0){toast("Больше нет на складе");return}const it=cart.find(c=>c.id===id&&c.size===size);it?it.qty++:cart.push({id,size,qty:1});saveCart();toast("Товар добавлен в корзину")}
 function saveCart(){save("af_cart",cart);updateBadges();renderCart()}
-function totals(){const sub=cart.reduce((s,c)=>s+byId(c.id).price*c.qty,0);const ship=sub===0||sub>=3000?0:299;return{sub,ship,total:sub+ship}}
 function renderCart(){
   $("cartBody").innerHTML=cart.length?cart.map((c,i)=>{const p=byId(c.id);return `<div class="citem"><div class="thumb" style="background:${p.bg}">${media(p)}</div>
     <div class="meta"><b>${p.name}</b><div style="color:var(--muted)">Размер ${c.size} · ${rub(p.price)} · на складе ${p.stock} шт.</div>
-    <div class="qty"><button data-q="${i}" data-d="-1">−</button>${c.qty}<button data-q="${i}" data-d="1">+</button>
+    <div class="qty"><button data-q="${i}" data-d="-1" aria-label="Меньше">−</button>${c.qty}<button data-q="${i}" data-d="1" aria-label="Больше">+</button>
     <button data-rm="${i}" style="margin-left:auto;color:var(--muted);border:none;width:auto">Удалить</button></div></div></div>`}).join("")
-    :`<div class="empty">Корзина пуста</div>`;
-  const t=totals();$("sSub").textContent=rub(t.sub);
-  $("sShip").textContent=t.ship?rub(t.ship):"Бесплатно";$("sTotal").textContent=rub(t.total);$("checkout").disabled=!cart.length;
+    :`<div class="empty">Корзина пуста<br><button class="a-btn dark" style="margin-top:18px" data-close data-all>Выбрать пару</button></div>`;
+  const t=orderTotals();$("sSub").textContent=rub(t.sub);
+  $("sShip").textContent="уточним в WhatsApp";$("sTotal").textContent=rub(t.total);$("checkout").disabled=!cart.length;
 }
 $("cartBody").onclick=e=>{const q=e.target.dataset.q,r=e.target.dataset.rm;
   if(q!==undefined){if(+e.target.dataset.d>0&&left(byId(cart[q].id))<=0){toast("Больше нет на складе");return}cart[q].qty+=+e.target.dataset.d;if(cart[q].qty<1)cart.splice(q,1);saveCart()}
@@ -1253,7 +1420,7 @@ function renderFav(){const l=[...favs].map(byId);
 
 function updateBadges(){const n=cart.reduce((s,c)=>s+c.qty,0);$("cartCount").hidden=!n;$("cartCount").textContent=n;$("favCount").hidden=!favs.size;$("favCount").textContent=favs.size}
 function openDrawer(id){closeAll();$(id).classList.add("open");$("overlay").classList.add("open")}
-function closeAll(){document.querySelectorAll(".drawer,.modal,.overlay").forEach(e=>e.classList.remove("open"))}
+function closeAll(){document.querySelectorAll(".drawer,.modal,.overlay").forEach(e=>e.classList.remove("open"));$("filters").classList.remove("show")}
 $("cartBtn").onclick=()=>{renderCart();openDrawer("cartDrawer")};
 $("favBtn").onclick=()=>{renderFav();openDrawer("favDrawer")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
@@ -1276,18 +1443,18 @@ const waLink=()=>`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(waText())}
 function renderOrder(){
   const t=orderTotals(); let body="";
   if(ord.step===1) body=`<h2>Контактные данные</h2>
-    <input name="fio" placeholder="Ваше имя" value="${esc(ord.name)}">
-    <input name="phone" type="tel" placeholder="Телефон или WhatsApp" value="${esc(ord.phone)}">`;
+    <input name="fio" autocomplete="name" aria-label="Ваше имя" placeholder="Ваше имя" value="${esc(ord.name)}">
+    <input name="phone" type="tel" autocomplete="tel" aria-label="Телефон или WhatsApp" placeholder="Телефон или WhatsApp" value="${esc(ord.phone)}">`;
   if(ord.step===2) body=`<h2>Как получить заказ</h2><div style="display:grid;gap:8px">${Object.entries(SHIP).map(([k,v])=>`<label class="chk" style="border:1px solid var(--line);border-radius:3px;padding:12px">
       <input type="radio" name="ship" value="${k}" ${ord.ship===k?"checked":""}> <span style="flex:1"><b>${v.n}</b><br><span style="color:var(--muted);font-size:13px">${v.d}</span></span></label>`).join("")}</div>
-    ${ord.ship==="pickup"?"":`<input name="address" placeholder="${ord.ship==="post"?"Город, адрес":"Адрес: улица, дом, квартира"}" value="${esc(ord.address)}">`}
+    ${ord.ship==="pickup"?"":`<input name="address" autocomplete="street-address" aria-label="Адрес" placeholder="${ord.ship==="post"?"Город, адрес":"Адрес: улица, дом, квартира"}" value="${esc(ord.address)}">`}
     <input name="comment" placeholder="Комментарий к заказу (необязательно)" value="${esc(ord.comment)}">`;
   if(ord.step===3) body=`<h2>Проверьте заказ</h2>
     ${cart.map(c=>{const p=byId(c.id);return `<div class="citem"><div class="thumb" style="background:${p.bg}">${media(p)}</div><div class="meta"><b>${p.name}</b><div style="color:var(--muted)">Размер ${c.size} · ${c.qty} шт.</div></div><b>${rub(p.price*c.qty)}</b></div>`}).join("")}
     <div class="chars"><span>Получатель</span><span>${esc(ord.name)}, ${esc(ord.phone)}</span><span>Получение</span><span>${SHIP[ord.ship].n}${ord.ship==="pickup"?"":", "+esc(ord.address)}</span></div>
     <b>Способ оплаты</b><div class="paytabs">${Object.entries(PAYN).map(([k,v])=>`<label><input type="radio" name="pay" value="${k}" ${ord.pay===k?"checked":""}> ${v}</label>`).join("")}</div>`;
   const next=ord.step<3?"Далее":"Отправить заказ в WhatsApp";
-  $("orderBox").innerHTML=`<button class="mclose" data-close>×</button><form class="form" id="oForm" novalidate>${stepper()}${body}
+  $("orderBox").innerHTML=`<button class="mclose" data-close aria-label="Закрыть">×</button><form class="form" id="oForm" novalidate>${stepper()}${body}
     <div class="sumrow total"><span>Итого за товары</span><span>${rub(t.total)}</span></div>
     <div class="err" id="oErr"></div>
     <div class="nav2">${ord.step>1?`<button type="button" class="reset" id="oBack">← Назад</button>`:""}<button class="primary" type="submit" id="oNext">${next}</button></div>
@@ -1305,7 +1472,7 @@ function renderOrder(){
 function finish(){const link=waLink();
   window.open(link,"_blank","noopener");
   cart=[];saveCart();render();
-  $("orderBox").innerHTML=`<button class="mclose" data-close>×</button><div class="form" style="text-align:center">
+  $("orderBox").innerHTML=`<button class="mclose" data-close aria-label="Закрыть">×</button><div class="form" style="text-align:center">
     <h2>Заказ готов к отправке</h2>
     <p>Открылся WhatsApp с текстом заказа — нажмите «Отправить» в чате. Продавец ответит и подтвердит заказ.</p>
     <a class="primary" style="display:block;text-decoration:none" href="${link}" target="_blank" rel="noopener">Открыть WhatsApp ещё раз</a>
@@ -1337,7 +1504,7 @@ updateBadges();render();
   // 2 Окно товара вырастает из точки нажатия
   let pt=null;document.addEventListener("pointerdown",e=>{pt={x:e.clientX,y:e.clientY}},true);
   const baseOpen=openProduct;
-  openProduct=function(id){const wasOpen=$("prodModal").classList.contains("open");baseOpen(id);markLoaded();
+  openProduct=function(id,preSize){const wasOpen=$("prodModal").classList.contains("open");baseOpen(id,preSize);markLoaded();
     if(!wasOpen&&pt){const r=$("prodBox").getBoundingClientRect();$("prodBox").style.setProperty("--ox",pt.x-r.left+"px");$("prodBox").style.setProperty("--oy",pt.y-r.top+"px")}};
 
   // 1 Преувеличение ошибок (текст ошибки остаётся — движение не единственный сигнал)
@@ -1420,7 +1587,7 @@ updateBadges();render();
   function layout(){const r=radius();ring.innerHTML=items.map((p,i)=>`<button class="ring-item" data-ring="${p.id}" style="transform:rotateY(${i*step}deg) translateZ(${r}px)"><span class="emo">${p.emoji}</span>${p.img?`<img src="${p.img}" alt="" onerror="this.remove()">`:""}<span class="ri-price">${rub(p.price)}</span></button>`).join("");mark()}
   function mark(){idx=((Math.round(-rot/step)%n)+n)%n;ring.querySelectorAll(".ring-item").forEach((el,i)=>el.classList.toggle("front",i===idx));$("ringName").textContent=items[idx].name}
   function go(r){rot=r;ring.style.setProperty("--rot",rot+"deg");mark()}
-  layout();addEventListener("resize",layout);
+  layout();let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==rw){rw=innerWidth;layout()}});
   $("ringPrev").onclick=()=>go(Math.round(rot/step)*step+step);
   $("ringNext").onclick=()=>go(Math.round(rot/step)*step-step);
   wrap.tabIndex=0;wrap.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")$("ringPrev").click();if(e.key==="ArrowRight")$("ringNext").click()});
@@ -1440,9 +1607,9 @@ updateBadges();render();
   // Подбор размера по длине стопы
   function eu(cm){return Math.round((cm+1.5)*1.5)}
   function openSize(fromProduct){
-    const who=fromProduct&&$("prodModal").classList.contains("open")?(P.find(p=>$("prodBox").textContent.includes(p.name))||{}).who:null;
+    const from=fromProduct&&$("prodModal").classList.contains("open")?byId(curProd):null,who=from&&from.who;
     let g=who||"Женщинам",cm=g==="Детям"?19:g==="Мужчинам"?27:24;
-    $("sizeBox").innerHTML=`<button class="mclose" data-close>×</button><div class="sizecalc">
+    $("sizeBox").innerHTML=`<button class="mclose" data-close aria-label="Закрыть">×</button><div class="sizecalc">
       <h2>Подбор размера</h2>
       <p style="color:var(--muted)">Поставьте стопу на лист бумаги, отметьте пятку и самый длинный палец и измерьте расстояние линейкой.</p>
       <div class="row" id="szWho">${["Женщинам","Мужчинам","Детям"].map(w=>`<label><input type="radio" name="szw" value="${w}" ${w===g?"checked":""}>${w}</label>`).join("")}</div>
@@ -1452,9 +1619,9 @@ updateBadges();render();
       <button class="primary" id="szGo">Показать обувь этого размера</button></div>`;
     const range=$("szCm");range.value=cm;
     const upd=()=>{cm=+range.value;$("szCmV").textContent=cm.toFixed(1).replace(".",",");const sz=eu(cm),list=SIZES[g];
-      $("szRes").textContent=sz;const ok=list.includes(String(sz));$("szNote").textContent=ok?"есть в наличии в каталоге":`для раздела «${g}» у нас размеры ${list[0]}–${list[list.length-1]}`;$("szGo").disabled=!ok};
+      $("szRes").textContent=sz;const ok=list.includes(String(sz));$("szNote").textContent=ok?"есть в размерной сетке":`для раздела «${g}» у нас размеры ${list[0]}–${list[list.length-1]}`;$("szGo").disabled=!ok;$("szGo").textContent=from&&from.sizes.includes(String(sz))?`Выбрать размер ${sz}`:"Показать обувь этого размера"};
     range.oninput=upd;$("szWho").onchange=e=>{g=e.target.value;upd()};upd();
-    $("szGo").onclick=()=>{const sz=String(eu(cm));closeAll();$("reset").click();st.sizes.add(sz);
+    $("szGo").onclick=()=>{const sz=String(eu(cm));if(from&&from.sizes.includes(sz)){openProduct(from.id,sz);return}closeAll();$("reset").click();st.sizes.add(sz);
       document.querySelectorAll("#fSizes button").forEach(b=>b.classList.toggle("on",b.dataset.s===sz));
       st.who.add(g);const cb=document.querySelector(`#fGender input[value="${g}"]`);if(cb)cb.checked=true;render();
       $("catalog").scrollIntoView({behavior:reduce?"auto":"smooth"});toast(`Показываем размер ${sz}`)};
@@ -1475,7 +1642,9 @@ updateBadges();render();
   });
   $("aLogo").onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?"auto":"smooth"})};
   $("searchBtn").onclick=()=>{const s=$("aSearch");s.classList.toggle("open");if(s.classList.contains("open"))setTimeout(()=>$("q").focus(),150)};
-  $("q").addEventListener("keydown",e=>{if(e.key==="Enter")toCat()});
+  $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){toCat();$("q").blur()}});
+  // результаты видно сразу, не нужно листать до каталога
+  let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);if($("q").value.trim().length>1)qt=setTimeout(()=>$("catalog").scrollIntoView({behavior:"auto"}),350)});
   const head=$("aHead");addEventListener("scroll",()=>head.classList.toggle("scrolled",scrollY>10),{passive:true});
 
   // Новая коллекция: три новинки
@@ -1520,6 +1689,38 @@ updateBadges();render();
       ph.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*14+"deg");ph.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*8+"deg")});
     hero.addEventListener("pointerleave",()=>{ph.style.setProperty("--ry","0deg");ph.style.setProperty("--rx","0deg")});
   }
+})();
+</script>
+<script>
+/* Окна: кнопка «Назад» закрывает окно, у каждой пары своя ссылка (#p12), страница под окном не прокручивается */
+(function(){
+  const layers=[...document.querySelectorAll(".modal,.drawer"),$("filters")];
+  const top=()=>layers.find(l=>l.classList.contains("open")||l.classList.contains("show"));
+  const base=location.pathname+location.search;
+  const fromHash=()=>{const m=/^#p(\d+)$/.exec(location.hash);return m&&byId(+m[1])?+m[1]:null};
+  let pushed=false,cur=null,back=null;
+  if("scrollRestoration" in history)history.scrollRestoration="manual";
+  function sync(){
+    const l=top();document.documentElement.classList.toggle("locked",!!l);
+    if(l){
+      const url=base+(l.id==="prodModal"?"#p"+curProd:"");
+      if(pushed)history.replaceState({layer:1},"",url);else{history.pushState({layer:1},"",url);pushed=true}
+      if(l!==cur){if(!cur)back=document.activeElement;const box=l.querySelector(".mbox")||l;box.tabIndex=-1;box.focus({preventScroll:true})}
+    }else{
+      if(pushed){pushed=false;history.back()}
+      if(cur&&back&&back.isConnected)back.focus({preventScroll:true});
+    }
+    cur=l||null;
+  }
+  const mo=new MutationObserver(sync);layers.forEach(l=>mo.observe(l,{attributes:true,attributeFilter:["class"]}));
+  addEventListener("popstate",()=>{if(pushed){pushed=false;closeAll();return}const id=fromHash();if(id&&!top()){history.replaceState(null,"",base);openProduct(id)}});
+  addEventListener("hashchange",()=>{const id=fromHash();if(id&&!pushed){history.replaceState(null,"",base);openProduct(id)}});
+  // Tab не уходит за пределы открытого окна
+  document.addEventListener("keydown",e=>{const l=e.key==="Tab"&&top();if(!l)return;
+    const f=[...l.querySelectorAll("a[href],button:not(:disabled),input,select,textarea")].filter(x=>x.offsetParent);if(!f.length)return;
+    const a=document.activeElement,first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&(a===first||!l.contains(a)||a.tabIndex<0)){e.preventDefault();last.focus()}else if(!e.shiftKey&&(a===last||!l.contains(a))){e.preventDefault();first.focus()}});
+  const id=fromHash();if(id){history.replaceState(null,"",base);openProduct(id)}
 })();
 </script>
 </body>
